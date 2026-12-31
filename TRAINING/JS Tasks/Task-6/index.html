@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous">
+        </script>
+    <script src="./assets/js/index.js"></script>
+</head>
+
+<body>
+    <div class="container d-flex align-items-center justify-content-center vh-100 ">
+        <div class="container w-75 h-auto border border-primary d-flex flex-column rounded">
+            <h3 class="bg-primary p-3 mt-3 text-white h1 text-center rounded">Check/Uncheck/Alternate-Check Checkboxes
+            </h3>
+            <div class="h4 mt-5 text-center"></div>
+            <div class="mt-3 d-flex justify-content-center">
+                <input class="form-check-input check" type="checkbox" value="check" id="flexCheckDefaultOne" checked>
+                <label class="form-check-label ms-2" for="flexCheckDefaultOne">
+                    CheckBox1
+                </label>
+                <input class="form-check-input ms-5 check" type="checkbox" value="check" id="flexCheckDefaultTwo" >
+                <label class="form-check-label ms-2" for="flexCheckDefaultTwo">
+                    CheckBox2
+                </label>
+                <input class="form-check-input ms-5 check" type="checkbox" value="check" id="flexCheckDefaultThree" >
+                <label class="form-check-label ms-2" for="flexCheckDefaultThree">
+                    CheckBox3
+                </label>
+                <input class="form-check-input ms-5 check" type="checkbox" value="check" id="flexCheckDefaultFour" >
+                <label class="form-check-label ms-2" for="flexCheckDefaultFour">
+                    CheckBox4
+                </label>
+                <input class="form-check-input ms-5 check" type="checkbox" value="check" id="flexCheckDefaultFive" >
+                <label class="form-check-label ms-2" for="flexCheckDefaultFive">
+                    CheckBox5
+                </label>
+            </div>
+            <div class="container d-flex justify-content-center flex-sm-column flex-md-row">
+                <button class="mx-5 btn btn-success w-50 my-5" onclick="check('checkAll')">Check All</button>
+                <button class="mx-5 btn btn-danger w-50 my-5" onclick="check('uncheckAll')">Uncheck All</button>
+                <button class="mx-5 btn btn-primary w-50 my-5" onclick="check()">Alternate Check</button>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>

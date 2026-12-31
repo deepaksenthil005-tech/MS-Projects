@@ -1,0 +1,157 @@
+* {
+    font-family: "Lucida Grande", "Lucida Sans Unicode", Tahoma, sans-serif;
+}
+.bodyContainer {
+    background-color: rgb(102, 153, 0);;
+    padding: 17px;
+    display: grid;
+    place-items: center;
+}
+.displayFlex { display: flex; }
+.col{ flex-direction: column; }
+.marginZero{ margin: 0 !important; }
+.mainContainer {
+    width: 40rem;
+    box-shadow: rgba(0, 0, 0, 0.2) 0px 0px 5px;
+}
+.container {
+    background-color: rgb(255, 255, 255);
+    padding: 20px 14px 0px 14px;
+}
+.imageUrl {
+    background: rgb(153, 204, 0);
+    height: 5rem;
+}
+.textOne {
+    font-size: 20.8px;
+    font-weight: normal;
+    margin: 0px 5px 20px 5px;
+}
+.lineOne,.lineTwo {
+    border-top: .75px dotted rgb(196, 196, 196);
+    margin: 6px 0px 0px 0px;
+}
+.lineTwo{ margin: 10px 0 ; }
+.marginTop{ margin: 3px 0 0 0; }
+.contactText{
+    margin: 0 5px;
+    font-size: 14px
+}
+.containerFocus { padding: 5px 10px 5px 5px; }
+.countrySelectBox {
+    max-width: 17.75rem;
+    font-size: 12px;
+}
+.containerFocus:focus-within,.containerFocus:focus{
+    background-color: rgb(255, 247, 192);
+    transition: 1s;
+}
+.textTwo {
+    color: rgb(58, 58, 58);
+    margin: 0 0 5px 0;
+    font-size: 0.772rem;
+}
+.innerContainer {
+    max-width: 8.75rem;
+    align-items: flex-start;
+}
+.inputBox {
+    border: 1px solid #d4d4d4;
+    border-top: 1.2px solid #7e7e7e;
+    box-shadow: inset 0px 1px 0px 0px #bebebe;
+    height: 22px;
+}
+.selectBox {
+    box-shadow: inset 0px 1px 0px 0px #bebebe !important;
+    height: 21px;
+    width: 18.75rem;
+    font-size: 13px;
+    color: #333333;
+    font-family: "Lucida Grande", Tahoma, Arial, sans-serif;
+}
+.dollerInput { max-width: 5rem; }
+.centsInput { max-width: 15px; }
+.TextThree {
+    font-size: 11px;
+    color: rgb(75, 75, 75);
+}
+.textFour{ color: rgb(75,75,75); }
+.ageInput { max-width: 9.5rem; }
+.occupationInput { max-width: 18.50rem; }
+.titleInput {
+    max-width: 16px;
+    margin-right: 6px;
+}
+.firstInput {
+    max-width: 4.25rem;
+    margin-right: 2px;
+}
+.lastInput { max-width: 6.3125rem; }
+.suffixInput { max-width: 20px; }
+.innerContainerOne { padding: 0 0 10px 0; }
+.innerContainerTwo { justify-content: space-between; }
+.innerContainerChildTwo { width: 47.75%; }
+.innerContainerChildTwoDiv {
+    margin: 0 0 10px 0;
+}
+.ImageUrlFooter img {
+    width: 6.25rem;
+}
+input[type="number"]::-webkit-outer-spin-button,input[type="number"]::-webkit-inner-spin-button {
+    display: none;
+}
+.contactContainer {
+    max-width: 15.625rem;
+    gap: 3px;
+}
+.alginItemCenter { align-items: center; }
+.innerPhoneContainer {
+    max-width: 11rem;
+}
+.phoneContainerInput{
+    text-align: center;
+    width: 65%;
+}
+.submitButton {
+    margin: 10px 0px 0px 5px;
+    padding: 0px 6px;
+    font-size: 15.6px;
+}
+.arialFont{ font-family: Arial, Helvetica, sans-serif; }
+.bottomParagraph {
+    padding: 3.45rem 10px 24px 12px;
+    font-size: 14px;
+    color: #7e7e7e;
+}
+.bottomParaLink {
+    color: #007faa;
+}
+.bottomTextOne,.bottomTextTwo{
+    font-size: 12px;
+}
+.bottomTextOne{
+    padding: 5px 0 0 0;
+    font-size: 10px !important;
+    cursor: pointer;
+}
+.bottomContainer {
+    color: #606060 !important;
+    padding: 8px 5px 20px 5px;
+    margin-bottom: 20px;
+}
+@media (min-width:0px) and (max-width:480px) {
+    .bodyContainer {
+        padding: 0;
+        background-color: rgb(255, 255, 255);
+    }
+}
+@media (min-width:480px) and (max-width:786PX) {
+    .bodyContainer {
+        padding: auto 10px auto 50px;
+    }
+}
+@media (min-width:787px) and (max-width:1024px) {
+    .bodyContainer {
+        padding: auto 10px auto 50px;
+    }
+}

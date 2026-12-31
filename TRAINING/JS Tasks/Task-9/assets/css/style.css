@@ -1,0 +1,11 @@
+.box {
+    width: 6.25rem;
+    height: 3.125rem;
+}
+.boxTwo {
+    width: 85%;
+    height: 4.375rem;
+}
+.opacity-04{
+    opacity: 0.4;
+}

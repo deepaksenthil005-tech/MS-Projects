@@ -1,0 +1,119 @@
+[
+  {
+    "id": 1,
+    "name": "Wireless Mouse",
+    "price": 25.99,
+    "category": "Electronics",
+    "inStock": true
+  },
+  {
+    "id": 2,
+    "name": "Bluetooth Headphones",
+    "price": 49.99,
+    "category": "Electronics",
+    "inStock": true
+  },
+  {
+    "id": 3,
+    "name": "Running Shoes",
+    "price": 75.5,
+    "category": "Footwear",
+    "inStock": false
+  },
+  {
+    "id": 4,
+    "name": "Cotton T-Shirt",
+    "price": 15.0,
+    "category": "Clothing",
+    "inStock": true
+  },
+  {
+    "id": 5,
+    "name": "Jeans",
+    "price": 40.0,
+    "category": "Clothing",
+    "inStock": true
+  },
+  {
+    "id": 6,
+    "name": "Sneakers",
+    "price": 60.0,
+    "category": "Footwear",
+    "inStock": true
+  },
+  {
+    "id": 7,
+    "name": "Power Bank",
+    "price": 22.5,
+    "category": "Electronics",
+    "inStock": false
+  },
+  {
+    "id": 8,
+    "name": "Formal Shirt",
+    "price": 35.0,
+    "category": "Clothing",
+    "inStock": true
+  },
+  {
+    "id": 9,
+    "name": "Backpack",
+    "price": 45.0,
+    "category": "Accessories",
+    "inStock": true
+  },
+  {
+    "id": 10,
+    "name": "Smartwatch",
+    "price": 120.0,
+    "category": "Electronics",
+    "inStock": false
+  },
+  {
+    "id": 11,
+    "name": "Sandals",
+    "price": 30.0,
+    "category": "Footwear",
+    "inStock": true
+  },
+  {
+    "id": 12,
+    "name": "Wallet",
+    "price": 20.0,
+    "category": "Accessories",
+    "inStock": true
+  },
+  {
+    "id": 13,
+    "name": "Sunglasses",
+    "price": 18.5,
+    "category": "Accessories",
+    "inStock": false
+  },
+  {
+    "id": 14,
+    "name": "Hoodie",
+    "price": 55.0,
+    "category": "Clothing",
+    "inStock": true
+  },
+  {
+    "id": 15,
+    "name": "Fitness Tracker",
+    "price": 80.0,
+    "category": "Electronics",
+    "inStock": true
+  }
+]
+
+1.Load and Display the Data
+Use useEffect to load the products.json file and store the data in a state variable (useState).
+Display the product data (name, price, category, availability) in a table format.
+2.Add Search Input (Name & Email)
+Add a text input field that allows users to search by product name.
+Filter the displayed products based on the search input (case-insensitive).
+3.Filter by Availability Status (Radio Button)
+Create radio buttons to filter products by availability status.
+4.Filter by Category (Dropdown)
+Create a dropdown to filter products by their category: All, Electronics, etc.
+Display products based on the selected category.

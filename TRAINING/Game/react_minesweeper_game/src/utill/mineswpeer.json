@@ -1,0 +1,31 @@
+{
+    "row": 2,
+    "column": 2,
+    "mine": 1,
+    "board": [
+            {
+                "reveal": false,
+                "mine": true,
+                "flag": false,
+                "number": 0
+            },
+            {
+                "reveal": false,
+                "mine": false,
+                "flag": false,
+                "number": 1
+            },
+            {
+                "reveal": false,
+                "mine": false,
+                "flag": false,
+                "number": 1
+            },
+            {
+                "reveal": false,
+                "mine": false,
+                "flag": false,
+                "number": 1
+            }
+    ]
+}

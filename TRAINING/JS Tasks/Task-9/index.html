@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous">
+    </script>
+    <script defer src="./assets/js/index.js"></script>
+</head>
+<body>
+    <div class="container-fluid  p-0 d-flex align-items-center justify-content-center vh-100 vw-100 ">
+        <img src="./assets/images/image.png" alt="" class="position-absolute z-n1 w-100 h-100 opacity-04">
+        <div class="container w-auto h-75 rounded p-1 z-3 position-relative">
+            <h3 class="bg-primary p-3 mt-1 text-white h1 text-center rounded bg-primary"> Current Date and Time
+            </h3>
+            <div class="container w-100 h-auto border border-primary rounded backGround">
+                <div class="row">
+                    <div class="col-3 d-flex align-items-center flex-column mt-5">
+                        <div class="h5">Year</div>
+                        <div id="year" class="box bg-primary rounded text-white h5 text-center align-content-center">
+                        </div>
+                    </div>
+                    <div class="col-3 d-flex align-items-center flex-column mt-5">
+                        <div class="h5">Month</div>
+                        <div id="month" class="box bg-primary rounded text-white h5 text-center align-content-center">
+                        </div>
+                    </div>
+                    <div class="col-3 d-flex align-items-center flex-column mt-5">
+                        <div class="h5">Date</div>
+                        <div id="date" class="box bg-primary rounded text-white h5 text-center align-content-center">
+                        </div>
+                    </div>
+                    <div class="col-3 d-flex align-items-center flex-column mt-5">
+                        <div class="h5">Day</div>
+                        <div id="day" class="box bg-primary rounded text-white h5 text-center align-content-center">
+                        </div>
+                    </div>
+                    <div class="col-3 d-flex align-items-center flex-column mt-5">
+                        <div class="h5">Hours</div>
+                        <div id="hours" class="box bg-primary rounded text-white h5 text-center align-content-center">
+                        </div>
+                    </div>
+                    <div class="col-3 d-flex align-items-center flex-column mt-5">
+                        <div class="h5">Mins</div>
+                        <div id="mins" class="box bg-primary rounded text-white h5 text-center align-content-center">
+                        </div>
+                    </div>
+                    <div class="col-3 d-flex align-items-center flex-column mt-5">
+                        <div class="h5">Seconds</div>
+                        <div id="seconds" class="box bg-primary rounded text-white h5 text-center align-content-center">
+                        </div>
+                    </div>
+                    <div class="col-3 d-flex align-items-center flex-column mt-5">
+                        <div class="h5">MilliSeconds</div>
+                        <div id="milliseconds"
+                            class="box bg-primary rounded text-white h5 text-center align-content-center"></div>
+                    </div>
+                    <div class="col-4  d-flex align-items-center flex-column mt-5">
+                        <div class="h5">Local Date & Time</div>
+                        <div id="local"
+                            class="boxTwo bg-primary rounded text-white h5 text-center align-content-center"></div>
+                    </div>
+                    <div class="col-4 d-flex align-items-center flex-column mt-5">
+                        <div class="h5">UTC</div>
+                        <div id="utcstring"
+                            class="boxTwo bg-primary rounded text-white h6 text-center align-content-center"></div>
+                    </div>
+                    <div class="col-4 d-flex align-items-center flex-column mt-5">
+                        <div class="h5">UTC Milliseconds</div>
+                        <div id="getUTCMilliseconds"
+                            class="boxTwo bg-primary rounded text-white h5 text-center align-content-center"></div>
+                    </div>
+                </div>
+                <div class="container d-flex mt-5 justify-content-center w-50 mb-5">
+                    <button class="btn btn-primary w-50 mx-2" onclick="currentDateTime()">Show</button>
+                    <button class="btn btn-danger w-50 mx-2" onclick="reset()">Reset</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

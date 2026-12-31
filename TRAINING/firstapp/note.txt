@@ -1,0 +1,169 @@
+[6/1, 2:40 PM] ~ Deepak: import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+
+function Register() {
+  const navigate = useNavigate();
+
+  const [form, setForm] = useState({
+    username: "",
+    password: "",
+  });
+
+  const handleChange = (e) => {
+    setForm({
+      ...form,
+      [e.target.name]: e.target.value,
+    });
+  };
+
+  const handleRegister = () => {
+    if (!form.username || !form.password) {
+      alert("Please fill all fields");
+      return;
+    }
+
+    localStorage.setItem("user", JSON.stringify(form));
+
+    alert("Registration Successful");
+
+    navigate("/");
+  };
+
+  return (
+    <div>
+      <h2>Register</h2>
+
+      <input
+        type="text"
+        name="username"
+        placeholder="Username"
+        value={form.username}
+        onChange={handleChange}
+      />
+
+      <br />
+      <br />
+
+      <input
+        type="password"
+        name="password"
+        placeholder="Password"
+        value={form.password}
+        onChange={handleChange}
+      />
+
+      <br />
+      <br />
+
+      <button onClick={handleRegister}>
+        Register
+      </button>
+    </div>
+  );
+}
+
+export default Register;
+[6/1, 2:40 PM] ~ Deepak: import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+
+function Login() {
+  const navigate = useNavigate();
+
+  const [loginData, setLoginData] = useState({
+    username: "",
+    password: "",
+  });
+
+  const handleChange = (e) => {
+    setLoginData({
+      ...loginData,
+      [e.target.name]: e.target.value,
+    });
+  };
+
+  const handleLogin = () => {
+    const user = JSON.parse(localStorage.getItem("user"));
+
+    if (
+      user &&
+      user.username === loginData.username &&
+      user.password === loginData.password
+    ) {
+      localStorage.setItem("isLoggedIn", "true");
+
+      navigate("/dashboard");
+    } else {
+      alert("Invalid Credentials");
+    }
+  };
+
+  return (
+    <div>
+      <h2>Login</h2>
+
+      <input
+        type="text"
+        name="username"
+        placeholder="Username"
+        value={loginData.username}
+        onChange={handleChange}
+      />
+
+      <br />
+      <br />
+
+      <input
+        type="password"
+        name="password"
+        placeholder="Password"
+        value={loginData.password}
+        onChange={handleChange}
+      />
+
+      <br />
+      <br />
+
+      <button onClick={handleLogin}>
+        Login
+      </button>
+
+      <button onClick={() => navigate("/register")}>
+        Register
+      </button>
+    </div>
+  );
+}
+
+export default Login;
+[6/1, 2:41 PM] ~ Deepak: import { useNavigate } from "react-router-dom";
+
+function Dashboard() {
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    localStorage.removeItem("isLoggedIn");
+
+    navigate("/");
+  };
+
+  return (
+    <div>
+      <h1>Dashboard</h1>
+
+      <button onClick={handleLogout}>
+        Logout
+      </button>
+    </div>
+  );
+}
+
+export default Dashboard;
+[6/1, 2:41 PM] ~ Deepak: import { Navigate } from "react-router-dom";
+
+function ProtectedRoute({ children }) {
+  const isLoggedIn = localStorage.getItem("isLoggedIn");
+
+  return isLoggedIn ? children : <Navigate to="/" />;
+}
+
+export default ProtectedRoute;

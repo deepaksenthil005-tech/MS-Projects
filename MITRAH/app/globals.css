@@ -1,0 +1,709 @@
+@import "tailwindcss";
+@import "../styles/animations.css";
+
+:root {
+  --background: #ffffff;
+  --foreground: #0f172a;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Custom animations ── */
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes gradientFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate(24px, -16px) scale(1.08);
+  }
+}
+
+@keyframes floatReverse {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate(-20px, 18px) scale(0.95);
+  }
+}
+
+.animate-gradient-flow {
+  background-size: 250% 250%;
+  animation: gradientFlow 9s ease infinite;
+}
+
+.animate-float-slow {
+  animation: floatSlow 8s ease-in-out infinite;
+}
+
+.animate-float-reverse {
+  animation: floatReverse 9s ease-in-out infinite;
+}
+
+/* ── Chart animations ── */
+@keyframes chartAreaReveal {
+  from {
+    clip-path: inset(-6px 100% -6px 0);
+  }
+
+  to {
+    clip-path: inset(-6px 0% -6px 0);
+  }
+}
+
+@keyframes chartDotPop {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes chartBarRise {
+  from {
+    opacity: 0.4;
+    transform: scaleY(0);
+  }
+
+  to {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+@keyframes chartTooltipIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes statCardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes chartDonutReveal {
+  from {
+    opacity: 0;
+    transform: rotate(-28deg) scale(0.86);
+  }
+
+  to {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+@keyframes chartDonutSliceIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@layer utilities {
+  .chart-area-reveal {
+    animation: chartAreaReveal 750ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .chart-dot-pop {
+    animation: chartDotPop 350ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  .chart-bar-rise {
+    transform-origin: bottom;
+    animation: chartBarRise 600ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  .chart-tooltip-in {
+    animation: chartTooltipIn 150ms ease-out;
+  }
+
+  .stat-card-enter {
+    animation: statCardEnter 450ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  .chart-donut-reveal {
+    animation: chartDonutReveal 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .chart-donut-slice {
+    transform-origin: 110px 110px;
+    animation: chartDonutSliceIn 420ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chart-area-reveal,
+  .chart-dot-pop,
+  .chart-bar-rise,
+  .chart-tooltip-in,
+  .stat-card-enter,
+  .chart-donut-reveal,
+  .chart-donut-slice {
+    animation: none !important;
+    clip-path: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* ── Smooth scrollbar ── */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #e2e8f0 transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #e2e8f0;
+  border-radius: 99px;
+}
+
+/* ── React Big Calendar overrides ── */
+.schedule-rbc .rbc-calendar {
+  min-width: 0;
+  font-family: inherit;
+}
+
+.schedule-rbc button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.28);
+}
+
+@keyframes scheduleViewFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.schedule-rbc .rbc-month-view,
+.schedule-rbc .rbc-time-view,
+.schedule-rbc .rbc-agenda-view {
+  border: 1px solid #e2e8f0;
+  border-radius: 1rem;
+  overflow: hidden;
+  background: #ffffff;
+  animation: scheduleViewFadeIn 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.schedule-rbc .rbc-month-header,
+.schedule-rbc .rbc-time-header-cell {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  width: 100% !important;
+  min-width: 0;
+}
+
+.schedule-rbc .rbc-time-header-cell-single-day {
+  display: flex !important;
+}
+
+.schedule-rbc .rbc-time-header {
+  border-bottom: 1px solid #e2e8f0;
+  background-color: #ffffff;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+}
+
+.schedule-rbc .rbc-time-header-gutter {
+  background-color: #ffffff;
+  width: 72px !important;
+  min-width: 72px !important;
+  max-width: 72px !important;
+  box-sizing: border-box;
+}
+
+.schedule-rbc .rbc-time-gutter {
+  width: 72px !important;
+  min-width: 72px !important;
+  max-width: 72px !important;
+  box-sizing: border-box;
+}
+
+.schedule-rbc .rbc-time-header-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0%;
+  min-width: 0;
+  border-left: 1px solid #e2e8f0;
+}
+
+.schedule-rbc .rbc-month-header .rbc-header,
+.schedule-rbc .rbc-time-header .rbc-header {
+  flex: 1 1 0% !important;
+  width: 0;
+  min-width: 0 !important;
+  padding: 0.65rem 0.25rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #475569;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  border-left-color: #e2e8f0 !important;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap !important;
+  overflow: hidden;
+}
+
+.schedule-rbc .rbc-time-header .rbc-header {
+  border-bottom: 0;
+}
+
+.schedule-rbc
+  .rbc-time-header-cell:has(+ .rbc-allday-cell .rbc-event)
+  .rbc-header {
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.schedule-rbc .rbc-allday-cell:not(:has(.rbc-event)) {
+  display: none !important;
+}
+
+.schedule-rbc .rbc-month-row + .rbc-month-row,
+.schedule-rbc .rbc-day-bg + .rbc-day-bg,
+.schedule-rbc .rbc-time-header.rbc-overflowing,
+.schedule-rbc .rbc-time-header > .rbc-row:first-child,
+.schedule-rbc .rbc-time-content > * + * > *,
+.schedule-rbc .rbc-timeslot-group,
+.schedule-rbc .rbc-agenda-view table.rbc-agenda-table tbody > tr + tr,
+.schedule-rbc .rbc-agenda-view table.rbc-agenda-table tbody > tr > td + td,
+.schedule-rbc .rbc-agenda-view table.rbc-agenda-table thead > tr > th {
+  border-color: #e2e8f0;
+}
+
+.schedule-rbc .rbc-time-content {
+  border-top: 0;
+  border-color: #e2e8f0;
+  scrollbar-gutter: stable;
+}
+
+.schedule-rbc .rbc-timeslot-group {
+  min-height: 72px;
+}
+
+.schedule-rbc .rbc-day-slot .rbc-time-slot {
+  border-top-color: #f1f5f9;
+}
+
+.schedule-rbc .rbc-off-range-bg {
+  background-color: #f8fafc;
+}
+
+.schedule-rbc .rbc-off-range {
+  color: #94a3b8;
+}
+
+.schedule-rbc .rbc-today {
+  background-color: rgba(238, 242, 255, 0.24);
+}
+
+.schedule-rbc .rbc-day-bg.schedule-rbc-selected-day,
+.schedule-rbc .rbc-day-slot.schedule-rbc-selected-day {
+  background-color: rgba(79, 70, 229, 0.055);
+  box-shadow: inset 0 2px 0 0 #6366f1;
+}
+
+.schedule-rbc .rbc-header.rbc-today {
+  background-color: #eef2ff;
+  color: #4338ca;
+}
+
+.schedule-rbc .rbc-header.rbc-today span:last-child {
+  color: #4338ca;
+}
+
+.schedule-rbc .rbc-selected-cell {
+  background-color: rgba(238, 242, 255, 0.65);
+  box-shadow: inset 0 0 0 2px #6366f1;
+}
+
+.schedule-rbc.schedule-rbc-readonly .rbc-selected-cell {
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.schedule-rbc .rbc-date-cell {
+  padding: 0.4rem 0.5rem 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #475569;
+}
+
+.schedule-rbc .rbc-date-cell.rbc-now > .rbc-button-link,
+.schedule-rbc .rbc-date-cell.rbc-now > a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 9999px;
+  background-color: #4f46e5;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.schedule-rbc .rbc-time-gutter .rbc-timeslot-group {
+  position: relative;
+  border-bottom-color: transparent;
+}
+
+.schedule-rbc .rbc-time-gutter .rbc-timeslot-group::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  width: 6px;
+  height: 1px;
+  background-color: #cbd5e1;
+}
+
+.schedule-rbc .rbc-time-gutter .rbc-timeslot-group:last-child::after {
+  display: none;
+}
+
+.schedule-rbc .rbc-time-gutter .rbc-time-slot:first-child {
+  overflow: visible;
+}
+
+.schedule-rbc .rbc-time-gutter .rbc-label {
+  display: block;
+  transform: translateY(-50%);
+  padding: 0 0.625rem 0 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1;
+  color: #64748b;
+  font-variant-numeric: tabular-nums;
+}
+
+.schedule-rbc .rbc-time-gutter .rbc-timeslot-group:first-child .rbc-label {
+  transform: translateY(4px);
+}
+
+.schedule-rbc .rbc-day-slot .rbc-events-container {
+  margin-left: 3px;
+  margin-right: 6px;
+}
+
+.schedule-rbc .rbc-day-slot .rbc-event {
+  flex-flow: column nowrap;
+  padding: 6px 8px;
+  gap: 2px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+  transition: box-shadow 0.15s ease;
+}
+
+.schedule-rbc .rbc-day-slot .rbc-event:hover {
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.14);
+}
+
+.schedule-rbc .rbc-day-slot .rbc-event.rbc-event-cluster {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 2px 1px !important;
+  overflow: visible !important;
+  max-height: none !important;
+  z-index: 6;
+}
+
+.schedule-rbc .rbc-day-slot .rbc-event.rbc-event-cluster:hover {
+  z-index: 25;
+  box-shadow: none !important;
+}
+
+.schedule-rbc .rbc-day-slot .rbc-event.rbc-event-cluster .rbc-event-label {
+  display: none;
+}
+
+.schedule-rbc .rbc-day-slot .rbc-event.rbc-event-cluster .rbc-event-content {
+  flex: 0 0 auto;
+  height: auto;
+  overflow: visible;
+}
+
+.schedule-rbc .rbc-month-view .schedule-rbc-event-meta {
+  display: none;
+}
+.schedule-rbc .rbc-month-view .rbc-row-content {
+  max-height: 100%;
+  overflow-y: auto;
+}
+.schedule-rbc .rbc-month-view .rbc-row-segment {
+  padding: 1px 4px;
+}
+.schedule-rbc .rbc-month-view .rbc-event {
+  border-radius: 6px !important;
+  padding: 1px 6px !important;
+  font-size: 11px !important;
+  line-height: 1.25 !important;
+}
+
+.schedule-rbc .rbc-event-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+  opacity: 0.9;
+}
+
+.schedule-rbc .rbc-event-content {
+  font-size: 0.8125rem;
+  line-height: 1.3;
+}
+
+.schedule-rbc .rbc-current-time-indicator {
+  height: 2px;
+  background-color: #6366f1;
+  z-index: 1;
+}
+
+.schedule-rbc .rbc-current-time-indicator::before {
+  content: "Now";
+  position: absolute;
+  left: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: #4f46e5;
+  color: #ffffff;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1.2;
+  padding: 1px 6px;
+  border-radius: 9999px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.15);
+  pointer-events: none;
+}
+
+.schedule-rbc .rbc-show-more {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #4f46e5;
+  margin: 2px 4px;
+}
+
+.schedule-rbc .rbc-overlay {
+  border-radius: 1rem;
+  border-color: #e2e8f0;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+  padding: 0.625rem;
+  z-index: 40;
+}
+
+.schedule-rbc .rbc-overlay-header {
+  border-bottom-color: #f1f5f9;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #0f172a;
+  padding: 0.35rem 0.5rem;
+}
+
+.schedule-rbc .rbc-agenda-view table.rbc-agenda-table {
+  border: 0;
+  border-radius: 0;
+}
+
+.schedule-rbc .rbc-agenda-view table.rbc-agenda-table thead > tr > th {
+  padding: 0.75rem 0.875rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #475569;
+  background-color: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+  text-align: left;
+}
+
+.schedule-rbc .rbc-agenda-view table.rbc-agenda-table thead > tr > th + th {
+  border-left: 1px solid #e2e8f0;
+}
+
+.schedule-rbc .rbc-agenda-view table.rbc-agenda-table tbody > tr > td {
+  padding: 0.75rem 0.875rem;
+  font-size: 0.875rem;
+  color: #334155;
+  vertical-align: middle;
+}
+
+.schedule-rbc .rbc-agenda-view table.rbc-agenda-table .rbc-agenda-time-cell {
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.schedule-rbc .rbc-agenda-empty {
+  display: block;
+  padding: 2.5rem 1rem;
+  text-align: center;
+  font-size: 0.875rem;
+  color: #64748b;
+}
+
+@media (max-width: 639px) {
+  .schedule-rbc .rbc-month-header .rbc-header,
+  .schedule-rbc .rbc-time-header .rbc-header {
+    padding: 0.5rem 0.1rem;
+    font-size: 0.625rem;
+    letter-spacing: 0.02em;
+  }
+
+  .schedule-rbc .rbc-time-view:not(:has(.rbc-time-header-cell-single-day)),
+  .schedule-rbc .rbc-agenda-view {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .schedule-rbc
+    .rbc-time-view:not(:has(.rbc-time-header-cell-single-day))
+    > .rbc-time-header,
+  .schedule-rbc
+    .rbc-time-view:not(:has(.rbc-time-header-cell-single-day))
+    > .rbc-time-content {
+    min-width: 640px;
+  }
+
+  .schedule-rbc .rbc-agenda-view table.rbc-agenda-table {
+    min-width: 440px;
+  }
+
+  .schedule-rbc .rbc-agenda-view table.rbc-agenda-table thead > tr > th,
+  .schedule-rbc .rbc-agenda-view table.rbc-agenda-table tbody > tr > td {
+    padding: 0.5rem 0.625rem;
+    font-size: 0.75rem;
+  }
+
+  .schedule-rbc .rbc-date-cell {
+    padding: 0.3rem 0.3rem 0.15rem;
+    font-size: 0.75rem;
+  }
+
+  .schedule-rbc .rbc-date-cell.rbc-now > .rbc-button-link,
+  .schedule-rbc .rbc-date-cell.rbc-now > a {
+    width: 1.375rem;
+    height: 1.375rem;
+  }
+
+  .schedule-rbc .rbc-month-view .rbc-row-segment {
+    padding: 1px 2px;
+  }
+
+  .schedule-rbc .rbc-month-view .rbc-event {
+    font-size: 0.6875rem !important;
+    padding: 2px 4px !important;
+    border-radius: 6px !important;
+  }
+
+  .schedule-rbc .rbc-event-label {
+    font-size: 0.625rem;
+  }
+
+  .schedule-rbc .rbc-event-content {
+    font-size: 0.6875rem;
+  }
+
+  .schedule-rbc .rbc-time-gutter .rbc-label {
+    font-size: 0.6875rem;
+    padding: 0 0.375rem 0 0.25rem;
+  }
+}
+
+/* ── Focus ring consistency ── */
+*:focus-visible {
+  outline: 2px solid #6366f1;
+  outline-offset: 2px;
+}
+
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: none !important;
+  outline-offset: 0 !important;
+}

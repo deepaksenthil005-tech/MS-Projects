@@ -1,0 +1,5 @@
+filter() vs find() array methods
+It's worth taking a moment to appreciate what filter() is used for and what it's not used for. Filtering a list based on one or more criteria typically includes the return of a sublist, fitting the criteria - and more rarely, a single element, if the criteria is very strict. When you're looking for an element in a list - you'd filter out everything except the target element, returned in a list. A more natural fit for the latter is to find() the element, rather than filter() a list.
+
+filter() returns a list of all elements that "pass" the predicate
+find() returns the first object that "passes" the predicate

@@ -1,0 +1,335 @@
+* {
+    font-family: "Lucida Grande", Tahoma, Arial, Verdana, sans-serif;
+}
+.bodyContainer {
+    background-color: #1e1e1e;
+    margin: 0;
+}
+.letterSpacing {
+    letter-spacing: 0.20px !important;
+}
+.lineHeight{
+    line-height: 2px;
+}
+.mainContainer {
+    margin: 17px 25px 15px 25px;
+    padding: 0;
+    background-color: #fff;
+}
+.imageUrl {
+    background: #ff9900 url('../images/wflogo.png') no-repeat;
+    height: 5rem;
+}
+.titleContainer {
+    padding: 20px 20px 5px 20px;
+}
+.titleText {
+    font-size: 20.8px;
+    margin: 0 0 3px 0;
+}
+.subTitle {
+    font-size: 12.35px;
+    margin: 0;
+}
+.Line {
+    margin: 14px 0 8px 0;
+    border-top: 0.50px dotted #c9c9c9 !important;
+}
+.marginTop {
+    margin-top: 28px !important;
+}
+.mainContainerOne {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    margin: 0 0 10px 20px;
+}
+.mainContainerTwo {
+    margin: 20px;
+}
+.mainContainerLeft {
+    width: 65.3%;
+}
+.countContainer {
+    padding: 4px 0 0 8px;
+    gap: 16px;
+}
+.innerCountContainer {
+    background-color: #f5f5f5;
+    border: 1px solid #dedede;
+    border-radius: 20px;
+    padding: 13px 9px 15px 9px;
+    text-align: center;
+    width: 11.25rem;
+}
+.titleTextOne {
+    font-weight: 600;
+    font-size: 14.25px;
+    margin: 0 0 2px 0;
+}
+.numberText {
+    font-weight: 600;
+    font-size: 24.5px;
+    color: #D03A11;
+    margin: 0 0 3px 0;
+}
+.yearText {
+    font-size: 11.5px;
+    margin: 0;
+}
+.viewColor {
+    color: #679904;
+}
+.rateColor {
+    color: #3A7B9F;
+}
+.tableTitle {
+    margin: 18px 0 12px 0;
+    font-size: 15px;
+}
+.tableContainer {
+    width: 100%;
+}
+.firstColumn {
+    width: 40%;
+}
+.firstColumnOne {
+    width: 10%;
+}
+.fontWeight {
+    font-weight: bold;
+}
+.fontWeightOne{
+    font-weight: 600;
+}
+.thirdColumn {
+    width: 20%;
+}
+.secondColumn {
+    width: 50%;
+}
+.fontSize {
+    font-size: 12px;
+}
+.fontSizeOne {
+    font-size: 13px;
+}
+.fontSizeTwo {
+    font-size: 10px;
+}
+.fontSizeThree {
+    font-size: 11px;
+}
+.fontSizeFour{
+    font-size: 9.5px;
+}
+.tableUrl:hover {
+    color: #008000 !important;
+}
+.tableUrl:visited{
+    color: #0000ff;
+}
+.tableContainer,.tableHeading,.tableData {
+    border: 1px solid #dedede;
+    border-collapse: collapse;
+    border-right-color: #cccccc;
+}
+.marginZero {
+    margin: 0;
+}
+.paddingSizeFooter {
+    padding: 10px 15px 22px;
+}
+.tableHeading {
+    font-size: 12.5px;
+    font-weight: normal;
+}
+.headingRowTop {
+    background-color: #dedede;
+}
+.headingRow:nth-child(even) {
+    background-color: #ffffff;
+}
+.headingRow:nth-child(odd) {
+    background-color: #f5f5f5;
+}
+.hoverColor:hover,.headingRow:hover {
+    background-color: #FFF7C0;
+}
+.alginCenter {
+    text-align: center;
+}
+.alginLeft {
+    text-align: left;
+}
+.alginRight {
+    text-align: right;
+}
+.fontStyle {
+    font-style: italic;
+    padding: 2.5px 5px;
+}
+.paddingSize{
+    padding: 0 45px 0 5px;
+}
+.tableHeadingPadding{
+   padding: 5px 7px;
+}
+.tableBodyPadding{
+    padding: 7px 9px;
+}
+.cellHeight {
+    height: 20.5px;
+}
+.cellHeightTwo {
+    height: 15px;
+}
+.cellHeightThree{
+    height: 19px;
+}
+.fullHeight {
+    height: 100%;
+}
+.bgColorBlue {
+    background-color: #499CC9;
+}
+.bgColorRed {
+    background-color: #E53F11;
+}
+.bgColorGreen {
+    background-color: #AACC0D;
+}
+.bgColorOrange {
+    background-color: #FA9300;
+}
+.bgColorYellow {
+    background-color: #F9CC0B;
+}
+.bgColorRedTwo {
+    background-color: #DD1F5D;
+}
+.bgColorPurple {
+    background-color: #A76BC1;
+}
+.widthOfVerySatisfied {
+    width: 36.59%;
+}
+.headingRow {
+    background-color: #dedede;
+}
+.widthOfSatisfied {
+    width: 23.80%;
+}
+.widthOfNeutral {
+    width: 17.80%;
+}
+.widthOfUnsatisfies {
+    width: 9.81%;
+}
+.widthOfVeryUnstisfied {
+    width: 7.10%;
+}
+.widthOfNA {
+    width: 4.90%;
+}
+.widthOfQuality {
+    width: 20.21%;
+}
+.widthOfPrice {
+    width: 18.52%;
+}
+.widthOfPurchase {
+    width: 14.81%;
+}
+.widthOfInstallation {
+    width: 14.66%;
+}
+.widthOfUsage {
+    width: 13.76%;
+}
+.widthOfCustomer {
+    width: 11.73%;
+}
+.widthOfRepeat {
+    width: 6.39%;
+}
+.displayIB {
+    display: inline-block;
+}
+.displayFlex {
+    display: flex;
+}
+.flexWrap {
+    flex-wrap: wrap;
+}
+.alginItem {
+    align-items: center;
+}
+.mainContainerRight {
+    width: 33%;
+    height: fit-content;
+}
+.marginBottom {
+    margin-bottom: 5px;
+}
+.pieChart {
+    gap: 2.5rem;
+}
+.pieChartHeading {
+    margin: 0 0 0 5px;
+    font-size: 15px;
+}
+.paddingSizeChart {
+    padding: 15px 5px 17.5px 20px;
+}
+.paddingSizeChartNext{
+    padding: 15px 5px 17.5px 25px;
+}
+.pieChartHeadingNext{
+    margin-left: 10px !important;
+}
+.footerContainer {
+    padding: 8px 10px 3.25rem 10px;
+}
+.footerA {
+    background-color: #eaeaea;
+    color: #5e5e5e;
+    text-decoration: none;
+    border-radius: 17px;
+    padding: 25px 14px 10px 14px;
+    border: 1px solid #dedede;
+    border-right: 1px solid #b3b3b3;
+    border-bottom: 1px solid #b3b3b3;
+    box-shadow: inset 0px 15px 20px #ffffff;
+    word-spacing: 0.5px;
+}
+.footerA:hover{
+    border: 1px solid #b3b3b3;
+}
+.footerContainerimg {
+    width: 4.50rem;
+}
+.bulletSizing {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+.textColor {
+    color: #444444;
+}
+.gap {
+    gap: 5px;
+}
+.conicPieChartOne {
+    background: url('../images/chartOne.png') no-repeat;
+}
+.conicPieChartTwo {
+    background: url('../images/chartTwo.png') no-repeat;
+}
+.conicPieChartThree {
+    background: url('../images/chartThree.png') no-repeat;
+}
+
+.rowGap{
+    row-gap: 15px;
+}

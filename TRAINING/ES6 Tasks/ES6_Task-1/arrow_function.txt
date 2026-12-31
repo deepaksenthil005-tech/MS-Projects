@@ -1,0 +1,28 @@
+1) Rewrite the below normal functions into arrow functions:
+Actions & hints:
+   * Create a html page with a button.
+   * Rewrite this two normal functions into arrow functions. 
+   * Call the sum function while clicking the button.
+
+function add(val1, val2) {
+	return val1 +val 2;
+}
+
+function sum() {
+	var a = 5;
+	var b = 6;
+	var c = add(a, b);
+	alert(a + b + c);
+}
+
+2) Write an arrow function to return the number series:
+Actions & hints:
+   * Create a html page with three number fields and a button.
+   * First input field is for the starting number of the series(Eg:4).
+   * Second one is for the ending number (Eg:14).
+   * Third input is for the interval.(Eg:2).
+   * Return the list of numbers between starting and ending numbers which are in the given interval.(use console for list the numbers) ex: 4,6,8,10,12,14.
+
+3) Write the single line arrow function to return current date and time in this format 1-1-2020 10:10 AM.
+Actions & hints:
+    * Use with the string template for this given date format. 
